@@ -1,12 +1,83 @@
+@tailwind;
 @import "tailwindcss";
 
-@layer utilidadess {
-   @keyframes identifier {
-       0% {
-           transform: translateY(0);
-       }
-       100% {
-           transform: translateY(-100%);
-       }
-   }
+/* ===== COLORES PERSONALIZADOS ===== */
+@theme {
+  --color-fondo-inicio: #f3f4f6;
+  --color-fondo-noticias: #b4b3b3;
+  --color-fondo-nosotros: #b0b0b0;
+  --color-fondo-productos: #bebebe;
+  --color-fondo-contacto: #c0c0c0;
+  --color-fondo-footer: #bebebe;
+  --color-wireframeBg: #f3f4f6;
 }
+
+/* Menu desplegable: listas dentro del boton Menu */
+.menu-container {
+  display: inline-block;
+}
+
+.menu-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 50;
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+  transition: max-height 260ms ease, opacity 220ms ease, transform 260ms ease;
+  will-change: max-height, opacity, transform;
+}
+
+.menu-list.is-open {
+  max-height: 260px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-list {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* Fin menu desplegable */
+
+/* Inicio menu idiomas */
+.lang-container {
+  display: inline-block;
+}
+
+.lang-list {
+  left: auto;
+  right: 0;
+}
+
+/* Fin menu idiomas */
+
+/* Inicio animacion carrusel */
+.carrusel-transicion {
+  transition: opacity 300ms ease, background-color 300ms ease;
+}
+
+.carrusel-oculto {
+  opacity: 0;
+}
+
+.carrusel-bg-0 {
+  background-color: #d3d3d3;
+}
+
+.carrusel-bg-1 {
+  background-color: #b5b5b5;
+}
+
+.carrusel-bg-2 {
+  background-color: #9e9e9e;
+}
+
+/* Fin animacion carrusel */

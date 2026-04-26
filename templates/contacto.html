@@ -1,0 +1,218 @@
+{% extends 'base.html' %}
+
+{% block title %}ADCAL - Contacto{% endblock %}
+
+{% block body_class %}bg-fondo-contacto{% endblock %}
+
+{% block content %}
+
+    <!-- Inicio: Sección Principal Contacto -->
+    <section id="contacto-inicio" class="flex flex-col min-h-screen relative bg-fondo-contacto">
+
+        {% set active_nav = 'contacto' %}
+        {% set logo_bg = 'bg-fondo-contacto' %}
+        {% set header_border = 'border-b border-black' %}
+        {% include 'components/header.html' %}
+
+        <!-- Inicio: main -->
+        <main class="flex-grow flex flex-col items-center justify-center space-y-6 mt-[-5vh]">
+
+            <!-- Inicio: caja título -->
+            <div class="bg-[#d6d6d6] w-full max-w-[500px] py-3 flex justify-center items-center shadow-sm">
+                <h1 class="text-xl tracking-wide uppercase text-black" data-i18n="contacto_titulo">
+                    TITULO
+                </h1>
+            </div>
+            <!-- Fin: caja título -->
+
+            <!-- Inicio: caja bienvenida -->
+            <div class="bg-[#d6d6d6] w-full max-w-[650px] py-10 flex justify-center items-center shadow-sm">
+                <h2 class="text-xl tracking-wider uppercase text-black" data-i18n="contacto_bienvenida">
+                    TEXTO DE BIENVENIDA A CONTACTO
+                </h2>
+            </div>
+            <!-- Fin: caja bienvenida -->
+
+        </main>
+        <!-- Fin: main -->
+
+        <!-- Inicio: indicador deslizar -->
+        <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex items-center gap-3">
+            <svg width="15" height="50" viewBox="0 0 15 50" class="overflow-visible">
+                <line x1="7.5" y1="0" x2="7.5" y2="48" stroke="black" stroke-width="1.2" />
+                <polyline points="2.5,43 7.5,48 12.5,43" fill="none" stroke="black" stroke-width="1.2" />
+            </svg>
+            <span class="text-sm" data-i18n="deslizar">Deslizar</span>
+        </div>
+        <!-- Fin: indicador deslizar -->
+
+    </section>
+    <!-- Fin: Sección Principal Contacto -->
+
+    <!-- Inicio: sección formulario contacto -->
+    <section id="formulario" class="bg-[#b5b5b5] min-h-screen p-4 md:p-10 text-[#2a2a2a]">
+
+        <div class="max-w-6xl mx-auto">
+
+            <!-- Inicio: tarjeta formulario -->
+            <div class="border border-[#4a4a4a] bg-[#b5b5b5] shadow-sm mb-12" style="border-radius: 60px; padding: 40px;">
+
+                <!-- Inicio: logo -->
+                <div class="flex justify-center mb-10">
+                    <div class="w-24 h-24 rounded-full border border-[#4a4a4a] flex items-center justify-center relative overflow-hidden bg-transparent">
+                        <span class="z-10 font-bold text-sm">LOGO</span>
+                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+                            <div class="w-full h-px bg-[#4a4a4a] rotate-45"></div>
+                            <div class="w-full h-px bg-[#4a4a4a] -rotate-45"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Fin: logo -->
+
+                <!-- Inicio: grid columnas -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 relative">
+
+                    <!-- Inicio: línea divisora vertical -->
+                    <div class="hidden md:block absolute left-1/2 top-4 bottom-4 w-px bg-[#4a4a4a]"></div>
+                    <!-- Fin: línea divisora vertical -->
+
+                    <!-- Inicio: columna izquierda -->
+                    <div class="space-y-6">
+                        <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-4 py-1 font-bold inline-block mb-4" data-i18n="form_datos">Datos del Contacto</div>
+
+                        <!-- Inicio: nombre -->
+                        <div>
+                            <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-3 py-0.5 text-xs font-semibold inline-block mb-1.5" data-i18n="form_nombre">Nombre completo / Razón social</div>
+                            <input type="text" class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium" style="border-radius: 40px;">
+                        </div>
+                        <!-- Fin: nombre -->
+
+                        <!-- Inicio: correo -->
+                        <div>
+                            <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-3 py-0.5 text-xs font-semibold inline-block mb-1.5" data-i18n="form_correo">Correo electrónico</div>
+                            <input type="email" class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium" style="border-radius: 40px;">
+                        </div>
+                        <!-- Fin: correo -->
+
+                        <!-- Inicio: teléfono y RUC -->
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-3 py-0.5 text-xs font-semibold inline-block mb-1.5 w-full" data-i18n="form_telefono">Teléfono/Celular</div>
+                                <input type="text" class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium" style="border-radius: 40px;">
+                            </div>
+                            <div class="flex-1">
+                                <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-3 py-0.5 text-xs font-semibold inline-block mb-1.5 w-full" data-i18n="form_ruc">RUC/DNI</div>
+                                <input type="text" class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium" style="border-radius: 40px;">
+                            </div>
+                        </div>
+                        <!-- Fin: teléfono y RUC -->
+
+                    </div>
+                    <!-- Fin: columna izquierda -->
+
+                    <!-- Inicio: columna derecha -->
+                    <div class="space-y-6">
+                        <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-4 py-1 font-bold inline-block mb-4" data-i18n="form_ubicacion">Ubicación y Mensaje</div>
+
+                        <!-- Inicio: departamento, distrito, provincia -->
+                        <div class="grid grid-cols-3 gap-2">
+                            <div>
+                                <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-0 py-0.5 text-xs font-semibold mb-1.5 w-full text-center" data-i18n="form_departamento">Departamento</div>
+                                <select class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium" style="border-radius: 40px; appearance: none;"></select>
+                            </div>
+                            <div>
+                                <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-0 py-0.5 text-xs font-semibold mb-1.5 w-full text-center" data-i18n="form_distrito">Distrito</div>
+                                <select class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium" style="border-radius: 40px; appearance: none;"></select>
+                            </div>
+                            <div>
+                                <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-0 py-0.5 text-xs font-semibold mb-1.5 w-full text-center" data-i18n="form_provincia">Provincia</div>
+                                <select class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium" style="border-radius: 40px; appearance: none;"></select>
+                            </div>
+                        </div>
+                        <!-- Fin: departamento, distrito, provincia -->
+
+                        <!-- Inicio: como nos conociste -->
+                        <div>
+                            <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-3 py-0.5 text-xs font-semibold inline-block mb-1.5 w-full" data-i18n="form_conociste">¿Como nos conociste?</div>
+                            <input type="text" class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium" style="border-radius: 40px;">
+                        </div>
+                        <!-- Fin: como nos conociste -->
+
+                        <!-- Inicio: mensaje -->
+                        <div>
+                            <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-3 py-0.5 text-xs font-semibold inline-block mb-1.5 w-full" data-i18n="form_mensaje">Mensaje y Observación</div>
+                            <textarea class="w-full px-6 py-3.5 border border-[#4a4a4a] bg-[#d9d9d9] outline-none font-medium h-32" style="border-radius: 40px;"></textarea>
+                        </div>
+                        <!-- Fin: mensaje -->
+
+                    </div>
+                    <!-- Fin: columna derecha -->
+
+                </div>
+                <!-- Fin: grid columnas -->
+
+                <!-- Inicio: botón enviar -->
+                <div class="mt-20 flex flex-col items-center">
+                    <button class="px-24 py-5 text-4xl font-medium border border-[#4a4a4a] rounded-full hover:bg-[#a1a1a1] transition-colors bg-transparent" data-i18n="form_enviar">
+                        Enviar
+                    </button>
+                    <div class="mt-6">
+                        <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-8 py-1 text-sm font-semibold inline-block" data-i18n="form_privacidad">Privacidad y seguridad</div>
+                    </div>
+                </div>
+                <!-- Fin: botón enviar -->
+
+            </div>
+            <!-- Fin: tarjeta formulario -->
+
+            <!-- Inicio: grid info contacto -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+                <div class="border border-[#4a4a4a] bg-[#d9d9d9] flex flex-col justify-center items-center text-center p-6" style="border-radius: 60px; min-height: 120px;">
+                    <div class="text-green-800 font-bold mb-1 tracking-wider text-xs" data-i18n="contacto_ubicacion">UBICACIÓN</div>
+                    <div class="text-sm font-bold">Imperial, Cañete</div>
+                    <div class="text-sm font-bold">Lima, Perú</div>
+                </div>
+                <div class="border border-[#4a4a4a] bg-[#d9d9d9] flex flex-col justify-center items-center text-center p-6" style="border-radius: 60px; min-height: 120px;">
+                    <div class="text-green-800 font-bold mb-1 tracking-wider text-xs" data-i18n="contacto_telefono">TELÉFONO</div>
+                    <div class="text-sm font-bold">+51 987 654 321</div>
+                </div>
+                <div class="border border-[#4a4a4a] bg-[#d9d9d9] flex flex-col justify-center items-center text-center p-6" style="border-radius: 60px; min-height: 120px;">
+                    <div class="text-green-800 font-bold mb-1 tracking-wider text-xs" data-i18n="contacto_correo">CORREO</div>
+                    <a href="mailto:ADCAL@gmail.com" class="text-sm font-bold text-blue-800 underline">ADCAL@gmail.com</a>
+                </div>
+                <div class="border border-[#4a4a4a] bg-[#d9d9d9] flex flex-col justify-center items-center text-center p-6" style="border-radius: 60px; min-height: 120px;">
+                    <div class="text-green-800 font-bold mb-1 tracking-wider text-xs" data-i18n="contacto_horario">HORARIO DE ATENCIÓN</div>
+                    <div class="text-xs font-bold">Lun – Sáb</div>
+                    <div class="text-xs font-bold">7:00 am – 5:00 pm</div>
+                </div>
+            </div>
+            <!-- Fin: grid info contacto -->
+
+            <!-- Inicio: línea experiencia -->
+            <div class="flex items-center gap-4 mb-12">
+                <div class="flex-1 h-px bg-[#4a4a4a]"></div>
+                <div class="bg-[#9d9d9d] border border-[#4a4a4a] px-12 py-1 text-sm font-semibold inline-block" data-i18n="contacto_experiencia">+15 años de experiencia</div>
+                <div class="flex-1 h-px bg-[#4a4a4a]"></div>
+            </div>
+            <!-- Fin: línea experiencia -->
+
+            <!-- Inicio: banner estadísticas -->
+            <div class="bg-[#d9d9d9] border border-[#4a4a4a] p-10 text-center max-w-2xl mx-auto shadow-sm" style="border-radius: 50px;">
+                <div class="text-6xl font-black mb-1">500+</div>
+                <div class="text-xl font-bold" data-i18n="contacto_proveedores">Proveedores y acopiadores activos</div>
+            </div>
+            <!-- Fin: banner estadísticas -->
+
+        </div>
+
+    </section>
+    <!-- Fin: sección formulario contacto -->
+
+    <!-- Inicio: footer -->
+    {% set footer_nav %}
+        <a href="#formulario" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors" style="width: max-content;">Formulario</a>
+    {% endset %}
+    {% include 'components/footer.html' %}
+    <!-- Fin: footer -->
+
+{% endblock %}

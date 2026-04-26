@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<!-- Inicio: head -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ADCAL{% endblock %}</title>
+    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+</head>
+<!-- Fin: head -->
+
+<!-- Inicio: body -->
+<body class="{% block body_class %}{% endblock %} min-h-screen flex flex-col font-sans text-black relative">
+
+    <!-- Inicio: contenido -->
+    {% block content %}{% endblock %}
+    <!-- Fin: contenido -->
+
+    <!-- Inicio: scripts base -->
+    <script src="{{ url_for('static', filename='js/translations.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/menu.js') }}"></script>
+    <!-- Fin: scripts base -->
+
+    <!-- Inicio: scripts extra por página -->
+    {% block scripts %}{% endblock %}
+    <!-- Fin: scripts extra por página -->
+
+</body>
+<!-- Fin: body -->
+
+</html>

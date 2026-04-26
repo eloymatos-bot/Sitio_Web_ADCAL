@@ -1,0 +1,200 @@
+{% extends 'base.html' %}
+
+{% block title %}ADCAL - Productos{% endblock %}
+
+{% block body_class %}bg-fondo-productos{% endblock %}
+
+{% block content %}
+
+    <!-- Inicio: Sección Principal Productos -->
+    <section id="productos-inicio" class="flex flex-col min-h-screen relative bg-fondo-productos">
+
+        {% set active_nav = 'productos' %}
+        {% set logo_bg = 'bg-fondo-productos' %}
+        {% set header_border = 'border-b border-black' %}
+        {% include 'components/header.html' %}
+
+        <!-- Inicio: main -->
+        <main class="flex-grow flex flex-col items-center justify-center space-y-6 mt-[-5vh]">
+
+            <!-- Inicio: caja título -->
+            <div class="bg-[#d6d6d6] w-full max-w-[500px] py-3 flex justify-center items-center shadow-sm">
+                <h1 class="text-xl tracking-wide uppercase text-black" data-i18n="productos_titulo">
+                    TITULO
+                </h1>
+            </div>
+            <!-- Fin: caja título -->
+
+            <!-- Inicio: caja bienvenida -->
+            <div class="bg-[#d6d6d6] w-full max-w-[650px] py-10 flex justify-center items-center shadow-sm">
+                <h2 class="text-xl tracking-wider uppercase text-black" data-i18n="productos_bienvenida">
+                    TEXTO DE BIENVENIDA A PRODUCTOS
+                </h2>
+            </div>
+            <!-- Fin: caja bienvenida -->
+
+        </main>
+        <!-- Fin: main -->
+
+        <!-- Inicio: indicador deslizar -->
+        <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex items-center gap-3">
+            <svg width="15" height="50" viewBox="0 0 15 50" class="overflow-visible">
+                <line x1="7.5" y1="0" x2="7.5" y2="48" stroke="black" stroke-width="1.2" />
+                <polyline points="2.5,43 7.5,48 12.5,43" fill="none" stroke="black" stroke-width="1.2" />
+            </svg>
+            <span class="text-sm" data-i18n="deslizar">Deslizar</span>
+        </div>
+        <!-- Fin: indicador deslizar -->
+
+    </section>
+    <!-- Fin: Sección Principal Productos -->
+
+    <!-- Inicio: sección catálogo -->
+    <section id="catalogo" class="bg-[#B2B2B2] min-h-screen flex flex-col items-center justify-center p-4 font-sans text-gray-900 overflow-hidden">
+
+        <!-- Inicio: categorías -->
+        <div class="mb-16 bg-[#5A5A5A] p-1.5 rounded-full flex gap-2 shadow-inner border border-gray-600">
+            <button id="cat-lacteos" class="px-8 py-2.5 rounded-full text-sm font-medium transition-all duration-300 bg-white text-gray-900 shadow-sm">
+                <span data-i18n="cat_lacteos">Productos Lácteos</span>
+            </button>
+            <button id="cat-agricolas" class="px-8 py-2.5 rounded-full text-sm font-medium transition-all duration-300 text-gray-300 hover:text-white">
+                <span data-i18n="cat_agricolas">Productos Agrícolas</span>
+            </button>
+        </div>
+        <!-- Fin: categorías -->
+
+        <!-- Inicio: carrusel -->
+        <div class="relative w-full max-w-4xl flex items-center justify-center" style="height: 450px;">
+            <div id="carousel-track" class="relative w-full h-full flex items-center justify-center">
+                <!-- Cards generadas dinámicamente por JS -->
+            </div>
+
+            <!-- Inicio: navegación carrusel -->
+            <div class="absolute inset-0 flex items-center justify-between px-4 z-50 pointer-events-none">
+                <button id="prev-btn" class="w-10 h-10 border border-gray-600 bg-white/20 flex items-center justify-center hover:bg-white/40 transition-colors pointer-events-auto cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <button id="next-btn" class="w-10 h-10 border border-gray-600 bg-white/20 flex items-center justify-center hover:bg-white/40 transition-colors pointer-events-auto cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m9 18 6-6-6-6"/>
+                    </svg>
+                </button>
+            </div>
+            <!-- Fin: navegación carrusel -->
+
+        </div>
+        <!-- Fin: carrusel -->
+
+        <!-- Inicio: nombre producto -->
+        <div class="mt-8 mb-8">
+            <div class="bg-gray-200 border border-gray-400 px-16 py-3 text-center shadow-sm" style="min-width: 300px;">
+                <p id="product-name" class="text-lg font-medium text-gray-700 tracking-wide uppercase">
+                    CARGANDO...
+                </p>
+            </div>
+        </div>
+        <!-- Fin: nombre producto -->
+
+        <!-- Inicio: botón ver categoría -->
+        <button class="group flex items-center gap-3 bg-gray-200 border border-gray-400 px-10 py-3.5 rounded-full hover:bg-gray-300 transition-all shadow-sm font-medium">
+            <span data-i18n="ver_categoria">Ver Categoría</span>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+            </svg>
+        </button>
+        <!-- Fin: botón ver categoría -->
+
+    </section>
+    <!-- Fin: sección catálogo -->
+
+    <!-- Inicio: sección collage -->
+    <section id="section-collage" class="flex flex-col items-center justify-center min-h-screen py-20 border-t border-gray-400" style="padding-top: 128px;">
+
+        <!-- Inicio: título collage -->
+        <div class="bg-[#D1D1D1] border border-gray-400 px-20 py-5 mb-16 shadow-sm">
+            <h2 class="text-2xl font-medium text-gray-700" style="letter-spacing: 0.3em;" data-i18n="collage_titulo">COLLAGE</h2>
+        </div>
+        <!-- Fin: título collage -->
+
+        <!-- Inicio: grid imágenes -->
+        <div class="grid grid-cols-6 grid-rows-2 gap-6 w-full max-w-6xl" style="height: 600px;">
+
+            <!-- Inicio: fila superior -->
+            <div class="col-span-4 bg-[#D1D1D1] border border-gray-600 relative overflow-hidden">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" preserveAspectRatio="none">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#666" stroke-width="1"/>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#666" stroke-width="1"/>
+                </svg>
+            </div>
+            <div class="col-span-2 bg-[#D1D1D1] border border-gray-600 relative overflow-hidden">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" preserveAspectRatio="none">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#666" stroke-width="1"/>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#666" stroke-width="1"/>
+                </svg>
+            </div>
+            <!-- Fin: fila superior -->
+
+            <!-- Inicio: fila inferior -->
+            <div class="col-span-2 bg-[#D1D1D1] border border-gray-600 relative overflow-hidden">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" preserveAspectRatio="none">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#666" stroke-width="1"/>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#666" stroke-width="1"/>
+                </svg>
+            </div>
+            <div class="col-span-2 bg-[#D1D1D1] border border-gray-600 relative overflow-hidden">
+                <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" preserveAspectRatio="none">
+                    <line x1="0" y1="0" x2="100%" y2="100%" stroke="#666" stroke-width="1"/>
+                    <line x1="100%" y1="0" x2="0" y2="100%" stroke="#666" stroke-width="1"/>
+                </svg>
+            </div>
+
+            <!-- Inicio: sub-grid miniaturas -->
+            <div class="col-span-2 grid grid-cols-2 grid-rows-2 gap-4">
+                <div class="bg-[#D1D1D1] border border-gray-600 relative overflow-hidden">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" preserveAspectRatio="none">
+                        <line x1="0" y1="0" x2="100%" y2="100%" stroke="#666" stroke-width="1"/>
+                        <line x1="100%" y1="0" x2="0" y2="100%" stroke="#666" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="bg-[#D1D1D1] border border-gray-600 relative overflow-hidden">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" preserveAspectRatio="none">
+                        <line x1="0" y1="0" x2="100%" y2="100%" stroke="#666" stroke-width="1"/>
+                        <line x1="100%" y1="0" x2="0" y2="100%" stroke="#666" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="bg-[#D1D1D1] border border-gray-600 relative overflow-hidden">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" preserveAspectRatio="none">
+                        <line x1="0" y1="0" x2="100%" y2="100%" stroke="#666" stroke-width="1"/>
+                        <line x1="100%" y1="0" x2="0" y2="100%" stroke="#666" stroke-width="1"/>
+                    </svg>
+                </div>
+                <div class="bg-[#D1D1D1] border border-gray-600 relative overflow-hidden">
+                    <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-60" preserveAspectRatio="none">
+                        <line x1="0" y1="0" x2="100%" y2="100%" stroke="#666" stroke-width="1"/>
+                        <line x1="100%" y1="0" x2="0" y2="100%" stroke="#666" stroke-width="1"/>
+                    </svg>
+                </div>
+            </div>
+            <!-- Fin: sub-grid miniaturas -->
+
+        </div>
+        <!-- Fin: grid imágenes -->
+
+    </section>
+    <!-- Fin: sección collage -->
+
+    <!-- Inicio: footer -->
+    {% set footer_nav %}
+        <a href="#catalogo" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors" style="width: max-content;">Catálogo</a>
+        <a href="#section-collage" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors" style="width: max-content;">Collage</a>
+    {% endset %}
+    {% include 'components/footer.html' %}
+    <!-- Fin: footer -->
+{% endblock %}
+
+{% block scripts %}
+    <script src="{{ url_for('static', filename='js/carrusel.js') }}"></script>
+{% endblock %}

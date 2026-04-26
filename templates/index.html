@@ -1,105 +1,242 @@
-<!DOCTYPE html>
-<html lang="es">
+{% extends 'base.html' %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mi Sitio Web</title>
-    <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
-    <link href="{{ url_for('static', filename='css/carrusel.css') }}" rel="stylesheet">
+{% block title %}Pagina de inicio{% endblock %}
 
-</head>
+{% block body_class %}bg-fondo-inicio{% endblock %}
 
-<body class="">
-    <!--menu desplegable-->
-    <div class="">
-        <nav class="px-4 py-4 sm:flex sm:items-center sm:justify-between bg-sky-500 hover:bg-sky-700">
-            <section class="flex justify-between">
-                <button class="text-gray-700 sm:hidden">
-                    <svg class="w-6 h-6 fill-current" x="0px" y="0px" width="100" height="100" viewBox="0 0 50 50">
-                        <!--ícono de "hamburguesa" o "menú"-->
-                        <path
-                            d="M 0 7.5 L 0 12.5 L 50 12.5 L 50 7.5 Z M 0 22.5 L 0 27.5 L 50 27.5 L 50 22.5 Z M 0 37.5 L 0 42.5 L 50 42.5 L 50 37.5 Z">
-                        </path>
-                        <!--ícono de "hamburguesa" o "menú"-->
+{% block content %}
+
+<!-- Inicio: Seccion Inicio -->
+<section id="inicio" class="flex flex-col min-h-screen relative bg-fondo-inicio">
+    {% include 'components/header.html' %}
+
+    <!-- Inicio: main -->
+    <main class="flex-grow flex flex-col items-center justify-center space-y-16 mt-[-10vh]">
+        <div class="bg-[#d4d4d4] w-3/5 max-w-4xl py-12 flex justify-center items-center shadow-sm">
+            <h1 class="text-xl tracking-wider uppercase text-black" data-i18n="bienvenida">
+                Texto de Bienvenida
+            </h1>
+        </div>
+        <button class="border border-black rounded-full px-12 py-3 bg-transparent hover:bg-gray-300 transition text-sm">
+            <span data-i18n="cta_conocer">¿Quieres conocer ADCAL?</span>
+        </button>
+    </main>
+    <!-- Fin: main -->
+
+    <!-- Inicio: indicador inferior -->
+    <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex items-center gap-3">
+        <svg width="15" height="60" viewBox="0 0 15 60" class="overflow-visible">
+            <line x1="7.5" y1="0" x2="7.5" y2="58" stroke="black" stroke-width="1.2" />
+            <polyline points="2.5,53 7.5,58 12.5,53" fill="none" stroke="black" stroke-width="1.2" />
+        </svg>
+        <span class="text-sm" data-i18n="deslizar">Deslizar</span>
+    </div>
+    <!-- Fin: indicador inferior -->
+</section>
+<!-- Fin: Seccion Inicio -->
+
+<!-- Inicio: sección últimas noticias -->
+<section id="noticias" class="bg-fondo-noticias min-h-screen font-sans text-black p-10">
+    <header class="mb-16">
+        <div class="bg-[#dadada] inline-block px-6 py-4 shadow-sm">
+            <h2 class="text-2xl tracking-wide text-black" data-i18n="noticias_titulo">Ultimas Noticias</h2>
+        </div>
+    </header>
+    <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <!-- Inicio: tarjeta 1 -->
+            <article class="flex flex-col cursor-pointer" onclick="abrirNoticia(1)">
+                <div class="w-full bg-[#d1d1d1] rounded-[3rem] relative overflow-hidden border border-gray-400 mb-6"
+                    style="aspect-ratio: 1/1;">
+                    <svg class="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 100 100"
+                        preserveAspectRatio="none">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="black" stroke-width="0.5" />
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="black" stroke-width="0.5" />
                     </svg>
-                </button>
-            </section>
-            <div class="flex flex-col items-start mt-3 gap-2 sm:flex-row sm:m-0">
-                <button
-                    class="text-stone-50 hover:bg-stone-50 w-full text-left px-2 rounded hover:text-stone-50">Blog</button>
-                <button class="text-stone-50  w-full text-left px-2 rounded hover:text-stone-50">Docs</button>
-                <button
-                    class="text-stone-50 hover:bg-stone-50 w-full text-left px-2 rounded hover:text-stone-50">Contacto</button>
+                </div>
+                <h3 class="text-2xl font-normal tracking-wide mb-1" data-i18n="tarjeta_titulo">TITULO</h3>
+                <p class="text-gray-500 text-sm mb-5" data-i18n="tarjeta_fecha">Fecha</p>
+                <div class="flex flex-col w-full">
+                    <div class="flex items-end w-full mb-3">
+                        <span class="text-black text-sm mr-2 font-medium" data-i18n="tarjeta_desc">Descripción:</span>
+                        <div class="flex-grow border-b border-[#5c5c5c] pb-1"></div>
+                    </div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                </div>
+            </article>
+            <!-- Fin: tarjeta 1 -->
+
+            <!-- Inicio: tarjeta 2 -->
+            <article class="flex flex-col cursor-pointer" onclick="abrirNoticia(2)">
+                <div class="w-full bg-[#d1d1d1] rounded-[3rem] relative overflow-hidden border border-gray-400 mb-6"
+                    style="aspect-ratio: 1/1;">
+                    <svg class="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 100 100"
+                        preserveAspectRatio="none">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="black" stroke-width="0.5" />
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="black" stroke-width="0.5" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-normal tracking-wide mb-1" data-i18n="tarjeta_titulo">TITULO</h3>
+                <p class="text-gray-500 text-sm mb-5" data-i18n="tarjeta_fecha">Fecha</p>
+                <div class="flex flex-col w-full">
+                    <div class="flex items-end w-full mb-3">
+                        <span class="text-black text-sm mr-2 font-medium" data-i18n="tarjeta_desc">Descripción:</span>
+                        <div class="flex-grow border-b border-[#5c5c5c] pb-1"></div>
+                    </div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                </div>
+            </article>
+            <!-- Fin: tarjeta 2 -->
+
+            <!-- Inicio: tarjeta 3 -->
+            <article class="flex flex-col cursor-pointer" onclick="abrirNoticia(3)">
+                <div class="w-full bg-[#d1d1d1] rounded-[3rem] relative overflow-hidden border border-gray-400 mb-6"
+                    style="aspect-ratio: 1/1;">
+                    <svg class="absolute inset-0 w-full h-full opacity-60" viewBox="0 0 100 100"
+                        preserveAspectRatio="none">
+                        <line x1="0" y1="0" x2="100" y2="100" stroke="black" stroke-width="0.5" />
+                        <line x1="100" y1="0" x2="0" y2="100" stroke="black" stroke-width="0.5" />
+                    </svg>
+                </div>
+                <h3 class="text-2xl font-normal tracking-wide mb-1" data-i18n="tarjeta_titulo">TITULO</h3>
+                <p class="text-gray-500 text-sm mb-5" data-i18n="tarjeta_fecha">Fecha</p>
+                <div class="flex flex-col w-full">
+                    <div class="flex items-end w-full mb-3">
+                        <span class="text-black text-sm mr-2 font-medium" data-i18n="tarjeta_desc">Descripción:</span>
+                        <div class="flex-grow border-b border-[#5c5c5c] pb-1"></div>
+                    </div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                    <div class="w-full border-b border-[#5c5c5c] mb-3"></div>
+                </div>
+            </article>
+            <!-- Fin: tarjeta 3 -->
+        </div>
+    </div>
+</section>
+<!-- Fin: sección últimas noticias -->
+
+<!-- Inicio: sección nosotros -->
+<section id="nosotros"
+    class="bg-fondo-nosotros min-h-screen flex flex-col items-center justify-center font-sans text-black">
+    <div class="relative w-full max-w-[950px]" style="height: 550px;">
+        <div class="absolute right-0 top-0 bottom-0 w-[75%] border border-black flex flex-col justify-center pr-12 z-0"
+            style="padding-left: 250px;">
+            <div class="flex flex-col items-start gap-5">
+                <div class="border border-black px-4 py-1.5 bg-fondo-nosotros" style="width: max-content;">
+                    <h2 class="text-xl tracking-wider uppercase" data-i18n="nosotros_titulo">NOSOTROS</h2>
+                </div>
+                <div class="border border-black py-8 flex justify-center items-center bg-fondo-nosotros shadow-sm"
+                    style="width: 280px;">
+                    <span class="text-base text-gray-800" data-i18n="nosotros_frase">Frase</span>
+                </div>
+                <a href="{{ url_for('nosotros') }}"
+                    class="border border-black rounded-full px-6 py-1.5 text-sm bg-fondo-nosotros hover:bg-gray-300 transition-colors"
+                    style="width: max-content;">
+                    <span data-i18n="nosotros_btn">Conócenos</span>
+                </a>
             </div>
-        </nav>
-    </div>
-    <!--Fin menu desplegable-->
-
-    <!--carrusel-->
-    <div class="relative w-full max-w4xl overflow-hidden rounded-2xl shadow-lg">
-        <div class="carousel-track">
-            {% for img in imagenes %}
-            <img src="{{ img }}" class="w-full h-64 w-96 object-cover" alt="Image {{ loop.index }}">
-            {% endfor %}
-
-            {% for img in imagenes %}
-            <img src="{{ img }}" class="w-full h-64 w-96 object-cover" alt="Image {{ loop.index }}">
-            {% endfor %}
-
+        </div>
+        <div
+            class="absolute left-0 top-[15%] bottom-[15%] w-[45%] border border-black bg-fondo-nosotros z-10 flex items-center justify-center overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+                <line x1="0" y1="0" x2="100%" y2="100%" stroke="black" stroke-width="0.8" />
+                <line x1="100%" y1="0" x2="0" y2="100%" stroke="black" stroke-width="0.8" />
+            </svg>
         </div>
     </div>
-    <!--Fin carrusel-->
-    <!--cards-->
-    <div class="w-72 bg-white shadow-md rounded-xl duration-500 hover:scale-105 hover:shadow-xl relative group">
-        <img src="{{ url_for('static', filename='image/python.png') }}" alt="Recurso educativo" alt="Recurso educativo"
-            class="h-80 w-72 object-cover rounded-t-xl" />
-        <div class="px-4 py-3 w-72">
-            <span class="text-gray-400 mr-3 uppercase text-xs">Recurso</span>
-            <p class="text-lg font-bold text-black truncate block capitalize">Innovación en Cañete</p>
-            <div class="flex items-center">
-                <p class="text-sm text-gray-600 cursor-auto my-3">Autor: Juana C.</p>
-                <button onclick="mostrarInfo(this)"
-                    class="ml-auto bg-blue-500 text-white px-2 py-1 rounded hover:bg-blue-600 transition text-sm">Ver
-                    más
-                </button>
+</section>
+<!-- Fin: sección nosotros -->
+
+<!-- Inicio: sección productos -->
+<section id="productos"
+    class="bg-fondo-productos min-h-screen flex items-center justify-center font-sans text-black p-4">
+    <div class="relative w-full max-w-5xl bg-[#d3d3d3] rounded-[3.5rem] shadow-sm overflow-hidden"
+        style="height: 600px;">
+        <div id="carrusel-imagen" class="absolute inset-0 w-full h-full z-0 carrusel-transicion bg-[#d3d3d3]">
+            <svg class="w-full h-full pointer-events-none" preserveAspectRatio="none">
+                <line x1="0" y1="0" x2="100%" y2="100%" stroke="#4a4a4a" stroke-width="0.8" />
+                <line x1="100%" y1="0" x2="0" y2="100%" stroke="#4a4a4a" stroke-width="0.8" />
+            </svg>
+        </div>
+        <h2 class="absolute top-12 left-16 text-4xl font-normal tracking-wide z-10 text-black"
+            data-i18n="productos_titulo">Productos</h2>
+        <button onclick="moverCarrusel('izquierda')"
+            class="absolute left-8 top-1/2 -translate-y-1/2 border border-[#4a4a4a] w-8 h-8 flex items-center justify-center z-10 bg-[#d3d3d3] hover:bg-gray-300 transition-colors">
+            <svg width="10" height="16" viewBox="0 0 10 16">
+                <polyline points="9,1 1,8 9,15" fill="none" stroke="black" stroke-width="1.2" />
+            </svg>
+        </button>
+        <button onclick="moverCarrusel('derecha')"
+            class="absolute right-8 top-1/2 -translate-y-1/2 border border-[#4a4a4a] w-8 h-8 flex items-center justify-center z-10 bg-[#d3d3d3] hover:bg-gray-300 transition-colors">
+            <svg width="10" height="16" viewBox="0 0 10 16">
+                <polyline points="1,1 9,8 1,15" fill="none" stroke="black" stroke-width="1.2" />
+            </svg>
+        </button>
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border border-[#4a4a4a] py-12 flex justify-center items-center z-10 bg-[#d3d3d3] shadow-sm"
+            style="width: 80%;">
+            <span id="carrusel-frase" class="text-4xl tracking-widest text-black carrusel-transicion">FRASE</span>
+        </div>
+        <a href="{{ url_for('productos') }}"
+            class="absolute bottom-16 left-16 border border-[#4a4a4a] rounded-full px-8 py-2.5 z-10 bg-[#d3d3d3] hover:bg-gray-300 transition-colors text-sm">
+            <span data-i18n="productos_btn">Ver productos</span>
+        </a>
+    </div>
+</section>
+<!-- Fin: sección productos -->
+
+<!-- Inicio: sección contáctanos -->
+<section id="contacto" class="bg-fondo-contacto min-h-screen flex items-center justify-center font-sans text-black p-4">
+    <div class="relative w-full max-w-[950px]" style="height: 550px;">
+        <div class="absolute left-0 top-0 bottom-0 w-[75%] border border-[#333333] bg-[#d2d2d2] z-0 flex flex-col justify-center pl-24"
+            style="padding-right: 250px;">
+            <div class="flex flex-col items-start gap-4">
+                <div class="border border-[#333333] px-4 py-2 bg-[#d2d2d2]" style="width: 340px;">
+                    <h2 class="text-2xl font-normal tracking-wide" data-i18n="contacto_titulo">Contáctanos</h2>
+                </div>
+                <div class="border border-[#333333] flex justify-center items-center bg-[#d2d2d2]"
+                    style="width: 270px; height: 80px;">
+                    <span class="text-base text-gray-800" data-i18n="nosotros_frase">Frase</span>
+                </div>
+                <a href="{{ url_for('contacto') }}"
+                    class="border border-[#333333] rounded-full px-8 py-2 text-sm bg-[#d2d2d2] hover:bg-gray-300 transition-colors mt-1"
+                    style="width: max-content;">
+                    <span data-i18n="contacto_btn">Formulario</span>
+                </a>
             </div>
-            <div class="info-extra hidden mt-2 text-sm text-gray-700">
-                Proyecto interdisciplinario que conecta tecnología y cultura local. Adaptado a estándares educativos
-                nacionales.
-            </div>
-
+        </div>
+        <div
+            class="absolute right-0 top-[18%] bottom-[18%] w-[42%] border border-[#333333] bg-[#d2d2d2] z-10 flex items-center justify-center overflow-hidden">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none" preserveAspectRatio="none">
+                <line x1="0" y1="0" x2="100%" y2="100%" stroke="#333333" stroke-width="0.8" />
+                <line x1="100%" y1="0" x2="0" y2="100%" stroke="#333333" stroke-width="0.8" />
+            </svg>
         </div>
     </div>
+</section>
+<!-- Fin: sección contáctanos -->
 
+<!-- Inicio: footer -->
+{% set footer_nav %}
+<a href="#noticias" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;"><span data-i18n="footer_nav_noticias">Últimas Noticias</span></a>
+<a href="#nosotros" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;"><span data-i18n="footer_nav_nosotros">Nosotros</span></a>
+<a href="#productos" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;"><span data-i18n="footer_nav_productos">Productos</span></a>
+<a href="#contacto" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;"><span data-i18n="footer_nav_contacto">Contáctanos</span></a>
+{% endset %}
+{% include 'components/footer.html' %}
+<!-- Fin: footer -->
 
+{% endblock %}
 
-    <!-- Animaciones predefinidas con class tailwind css-->
-    <button class="animated-bounce bg-blue-500 text-white px-4 py-2 rounded ">
-        Haz clic aquí
-    </button>
-    <button class="animated-SPING bg-blue-500 text-white px-4 py-2 rounded ">
-        Haz clic aquí
-    </button>
-    <!--Carrusel2-->
-    <div class="relative w-full overflow-hidden h-64 mt-10">
-        <div class="flex animate-slide-x">
-            <img src="{{ url_for('static', filename='image1.jpg') }}" class="w-full h-64 object-cover" alt="Image 1">
-            <img src="{{ url_for('static', filename='image2.jpg') }}" class="w-full h-64 object-cover" alt="Image 2">
-            <img src="{{ url_for('static', filename='image3.jpg') }}" class="w-full h-64 object-cover" alt="Image 3">
-        </div>
-    </div>
-
-    <!--pie de pagina-->
-    <footer class="bg-gray-900 text-white py-6 mt-10">
-        <div class="container mx-auto px-6 text-center">
-            <p class="text-sm">&copy; {{ year }} Todos los derechos reservados.</p>
-            <p class="text-sm">Desarrollado con ❤️ por <a href="https://tusitio.com" class="underline">Tu Nombre</a></p>
-        </div>
-    </footer>
-    <!-- fin pie de pagina-->
-    <script src="{{ url_for('static', filename='js/card.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/carrusel.js') }}"></script>
-</body>
-
-</html>
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/noticias.js') }}"></script>
+<script src="{{ url_for('static', filename='js/carrusel.js') }}"></script>
+{% endblock %}

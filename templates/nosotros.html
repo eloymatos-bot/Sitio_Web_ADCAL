@@ -1,0 +1,312 @@
+{% extends 'base.html' %}
+
+{% set header_border = 'border-b border-black' %}
+
+{% block title %}Nosotros{% endblock %}
+
+{% block body_class %}bg-fondo-nosotros{% endblock %}
+
+{% block logo_bg %}bg-fondo-nosotros{% endblock %}
+
+{% block content %}
+
+<!-- Inicio: Sección Nosotros -->
+<section id="nosotros" class="flex flex-col min-h-screen relative bg-fondo-nosotros">
+    {% set logo_bg = 'bg-fondo-nosotros' %}
+    {% set active_nav = 'nosotros' %}
+    {% include 'components/header.html' %}
+
+    <!-- Inicio: main -->
+    <main class="flex-grow flex flex-col items-center justify-center space-y-12 mt-[-10vh]">
+
+        <!-- Inicio: caja título -->
+        <div class="bg-[#d4d4d4] px-24 py-5 shadow-sm flex justify-center items-center">
+            <h1 class="text-xl tracking-wider uppercase text-black" data-i18n="nosotros_titulo">
+                TITULO
+            </h1>
+        </div>
+        <!-- Fin: caja título -->
+
+        <!-- Inicio: caja texto bienvenida -->
+        <div class="bg-[#d4d4d4] w-3/5 max-w-4xl py-16 flex justify-center items-center shadow-sm text-center">
+            <p class="text-2xl md:text-3xl tracking-wide text-black" data-i18n="nosotros_bienvenida">
+                TEXTO DE BIENVENIDA A NOSOTROS
+            </p>
+        </div>
+        <!-- Fin: caja texto bienvenida -->
+
+    </main>
+    <!-- Fin: main -->
+
+    <!-- Inicio: indicador inferior -->
+    <div class="absolute bottom-16 left-1/2 transform -translate-x-1/2 flex items-center gap-3">
+        <svg width="15" height="60" viewBox="0 0 15 60" class="overflow-visible">
+            <line x1="7.5" y1="0" x2="7.5" y2="58" stroke="black" stroke-width="1.2" />
+            <polyline points="2.5,53 7.5,58 12.5,53" fill="none" stroke="black" stroke-width="1.2" />
+        </svg>
+        <span class="text-sm" data-i18n="deslizar">Deslizar</span>
+    </div>
+    <!-- Fin: indicador inferior -->
+
+</section>
+<!-- Fin: Sección Nosotros -->
+
+<!-- Inicio: sección qué es ADCAL -->
+<section id="que-es-adcal"
+    class="bg-fondo-nosotros min-h-screen flex items-center justify-center font-sans text-black p-8">
+
+    <!-- Inicio: contenedor grid -->
+    <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+
+        <!-- Inicio: columna izquierda -->
+        <div class="flex flex-col w-full pt-2">
+
+            <!-- Inicio: título -->
+            <div class="border border-[#333333] bg-[#d1d1d1] px-5 py-2.5 mb-16 shadow-sm" style="width: max-content;">
+                <h2 class="text-lg tracking-wide" data-i18n="adcal_titulo">QUE ES ADCAL</h2>
+            </div>
+            <!-- Fin: título -->
+
+            <!-- Inicio: líneas párrafo -->
+            <div class="flex flex-col space-y-12 w-[85%]">
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+            </div>
+            <!-- Fin: líneas párrafo -->
+
+        </div>
+        <!-- Fin: columna izquierda -->
+
+        <!-- Inicio: columna derecha imagen -->
+        <div class="w-full border border-[#333333] bg-[#d1d1d1] relative overflow-hidden shadow-sm"
+            style="aspect-ratio: 4/3;">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" preserveAspectRatio="none">
+                <line x1="0" y1="0" x2="100%" y2="100%" stroke="#333333" stroke-width="0.8" />
+                <line x1="100%" y1="0" x2="0" y2="100%" stroke="#333333" stroke-width="0.8" />
+            </svg>
+        </div>
+        <!-- Fin: columna derecha imagen -->
+
+    </div>
+    <!-- Fin: contenedor grid -->
+
+</section>
+<!-- Fin: sección qué es ADCAL -->
+
+<!-- Inicio: sección qué ofrece -->
+<section id="que-ofrece"
+    class="bg-fondo-nosotros min-h-screen flex items-center justify-center font-sans text-black p-8">
+
+    <!-- Inicio: contenedor grid -->
+    <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-12 items-start">
+
+        <!-- Inicio: columna izquierda imagen -->
+        <div class="w-full border border-[#333333] bg-[#d1d1d1] relative overflow-hidden shadow-sm"
+            style="aspect-ratio: 4/3;">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" preserveAspectRatio="none">
+                <line x1="0" y1="0" x2="100%" y2="100%" stroke="#333333" stroke-width="0.8" />
+                <line x1="100%" y1="0" x2="0" y2="100%" stroke="#333333" stroke-width="0.8" />
+            </svg>
+        </div>
+        <!-- Fin: columna izquierda imagen -->
+
+        <!-- Inicio: columna derecha textos -->
+        <div class="flex flex-col w-full pt-2">
+
+            <!-- Inicio: título -->
+            <div class="border border-[#333333] bg-[#d1d1d1] px-8 py-2 mb-16 shadow-sm"
+                style="width: max-content; align-self: flex-end;">
+                <h2 class="text-base tracking-widest uppercase text-black" data-i18n="ofrece_titulo">QUE OFRECE</h2>
+            </div>
+            <!-- Fin: título -->
+
+            <!-- Inicio: líneas párrafo -->
+            <div class="flex flex-col space-y-12 w-[90%] pl-2">
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+            </div>
+            <!-- Fin: líneas párrafo -->
+
+        </div>
+        <!-- Fin: columna derecha textos -->
+
+    </div>
+    <!-- Fin: contenedor grid -->
+
+</section>
+<!-- Fin: sección qué ofrece -->
+
+<!-- Inicio: sección a quién va dirigido -->
+<section id="dirigido" class="bg-fondo-nosotros min-h-screen flex items-center justify-center font-sans text-black p-8">
+
+    <!-- Inicio: contenedor grid -->
+    <div class="w-full max-w-6xl grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+
+        <!-- Inicio: columna izquierda textos -->
+        <div class="flex flex-col w-full pt-4">
+
+            <!-- Inicio: título -->
+            <div class="border border-[#333333] bg-[#d2d2d2] px-5 py-2 mb-16 shadow-sm" style="width: max-content;">
+                <h2 class="text-base tracking-wide uppercase" data-i18n="dirigido_titulo">A QUIEN VA DIRIGIDO</h2>
+            </div>
+            <!-- Fin: título -->
+
+            <!-- Inicio: líneas párrafo -->
+            <div class="flex flex-col space-y-12 w-[85%]">
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+                <div class="border-b border-[#333333] w-full"></div>
+            </div>
+            <!-- Fin: líneas párrafo -->
+
+        </div>
+        <!-- Fin: columna izquierda textos -->
+
+        <!-- Inicio: columna derecha imagen -->
+        <div class="w-full border border-[#333333] bg-[#d2d2d2] relative overflow-hidden shadow-sm"
+            style="aspect-ratio: 4/3;">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" preserveAspectRatio="none">
+                <line x1="0" y1="0" x2="100%" y2="100%" stroke="#333333" stroke-width="0.8" />
+                <line x1="100%" y1="0" x2="0" y2="100%" stroke="#333333" stroke-width="0.8" />
+            </svg>
+        </div>
+        <!-- Fin: columna derecha imagen -->
+
+    </div>
+    <!-- Fin: contenedor grid -->
+
+</section>
+<!-- Fin: sección a quién va dirigido -->
+
+<!-- Inicio: sección misión y visión -->
+<section id="mision-vision"
+    class="bg-fondo-nosotros min-h-screen flex items-center justify-center font-sans text-black p-8">
+
+    <!-- Inicio: contenedor grid -->
+    <div class="w-full max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+
+        <!-- Inicio: columna misión -->
+        <div class="flex flex-col items-center">
+
+            <!-- Inicio: título misión -->
+            <div class="bg-[#d8d8d8] w-full py-4 text-center mb-10">
+                <h2 class="text-4xl font-normal tracking-wide" data-i18n="mision_titulo">Mision</h2>
+            </div>
+            <!-- Fin: título misión -->
+
+            <!-- Inicio: líneas párrafo -->
+            <div class="flex flex-col space-y-10 w-[85%]">
+                <div class="border-b border-[#555555] w-full"></div>
+                <div class="border-b border-[#555555] w-full"></div>
+                <div class="border-b border-[#555555] w-full"></div>
+                <div class="border-b border-[#555555] w-full"></div>
+            </div>
+            <!-- Fin: líneas párrafo -->
+
+        </div>
+        <!-- Fin: columna misión -->
+
+        <!-- Inicio: columna visión -->
+        <div class="flex flex-col items-center">
+
+            <!-- Inicio: título visión -->
+            <div class="bg-[#d8d8d8] w-full py-4 text-center mb-10">
+                <h2 class="text-4xl font-normal tracking-wide" data-i18n="vision_titulo">Vision</h2>
+            </div>
+            <!-- Fin: título visión -->
+
+            <!-- Inicio: líneas párrafo -->
+            <div class="flex flex-col space-y-10 w-[85%]">
+                <div class="border-b border-[#555555] w-full"></div>
+                <div class="border-b border-[#555555] w-full"></div>
+                <div class="border-b border-[#555555] w-full"></div>
+                <div class="border-b border-[#555555] w-full"></div>
+            </div>
+            <!-- Fin: líneas párrafo -->
+
+        </div>
+        <!-- Fin: columna visión -->
+
+    </div>
+    <!-- Fin: contenedor grid -->
+
+</section>
+<!-- Fin: sección misión y visión -->
+
+<!-- Inicio: sección nuestros socios -->
+<section id="socios"
+    class="bg-fondo-nosotros min-h-screen flex flex-col items-center justify-center font-sans text-black p-4">
+
+    <!-- Inicio: título socios -->
+    <div class="bg-[#d6d6d6] w-full max-w-[500px] py-4 flex justify-center items-center mb-16 shadow-sm">
+        <h2 class="text-3xl font-normal tracking-wide text-black" data-i18n="socios_titulo">Nuestros Socios</h2>
+    </div>
+    <!-- Fin: título socios -->
+
+    <!-- Inicio: carrusel socios -->
+    <div class="flex items-center justify-center w-full max-w-6xl gap-4 md:gap-10">
+
+        <!-- Inicio: flecha izquierda -->
+        <button onclick="moverCarruselSocios('anterior')"
+            class="border border-[#333333] w-10 h-10 flex items-center justify-center hover:bg-gray-300 transition-colors bg-transparent">
+            <svg width="12" height="18" viewBox="0 0 12 18">
+                <polyline points="10,1 2,9 10,17" fill="none" stroke="#333333" stroke-width="1.2" />
+            </svg>
+        </button>
+        <!-- Fin: flecha izquierda -->
+
+        <!-- Inicio: imagen central -->
+        <div class="relative w-[75%] border border-[#333333] bg-[#d6d6d6] shadow-sm overflow-hidden"
+            style="aspect-ratio: 2.2/1;">
+            <svg class="absolute inset-0 w-full h-full pointer-events-none opacity-80" preserveAspectRatio="none">
+                <line x1="0" y1="0" x2="100%" y2="100%" stroke="#333333" stroke-width="0.8" />
+                <line x1="100%" y1="0" x2="0" y2="100%" stroke="#333333" stroke-width="0.8" />
+            </svg>
+        </div>
+        <!-- Fin: imagen central -->
+
+        <!-- Inicio: flecha derecha -->
+        <button onclick="moverCarruselSocios('siguiente')"
+            class="border border-[#333333] w-10 h-10 flex items-center justify-center hover:bg-gray-300 transition-colors bg-transparent">
+            <svg width="12" height="18" viewBox="0 0 12 18">
+                <polyline points="2,1 10,9 2,17" fill="none" stroke="#333333" stroke-width="1.2" />
+            </svg>
+        </button>
+        <!-- Fin: flecha derecha -->
+
+    </div>
+    <!-- Fin: carrusel socios -->
+
+    <!-- Inicio: descripción socios -->
+    <div class="bg-[#d6d6d6] w-full max-w-[450px] py-2 mt-12 flex justify-center items-center shadow-sm">
+        <p class="text-xl tracking-wide text-black" data-i18n="socios_desc">Descripción de los socios</p>
+    </div>
+    <!-- Fin: descripción socios -->
+
+</section>
+<!-- Fin: sección nuestros socios -->
+
+{% set footer_nav %}
+<a href="#que-es-adcal" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;">Qué es ADCAL</a>
+<a href="#que-ofrece" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;">Qué Ofrece</a>
+<a href="#dirigido" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;">A Quién Va Dirigido</a>
+<a href="#mision-vision" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;">Misión y Visión</a>
+<a href="#socios" class="bg-[#e0e0e0] px-4 py-0.5 text-sm text-gray-800 hover:bg-gray-300 transition-colors"
+    style="width: max-content;">Nuestros Socios</a>
+{% endset %}
+{% include 'components/footer.html' %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/carrusel.js') }}"></script>
+{% endblock %}
+
+{% endblock %}
