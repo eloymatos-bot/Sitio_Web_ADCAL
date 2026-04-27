@@ -1,8 +1,8 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
   content: [
-    "./templates/**/*.html",
-    "./static/js/**/*.js"
+    "./templates/**/*.html",  // ← tus HTML de Flask
+    "./static/js/**/*.js"     // ← tus JS
   ],
   theme: {
     extend: {},
